@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pop & Celeb — Новости знаменитостей и поп-культуры</title>
+  <!--
+    Вы можете поменять название сайта в теге <title> и в шапке ниже.
+    Внешний вид управляется через styles.css, а логика — через app.js.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-topbar">
+      <div class="brand">
+        <!-- Текстовый логотип — можно заменить на картинку, если положите PNG в /images и поменяете разметку -->
+        <a href="/" class="brand-link" aria-label="Pop & Celeb — на главную">Pop & Celeb</a>
+      </div>
+      <nav class="category-nav" aria-label="Фильтр по категориям">
+        <!-- Кнопки категорий создаются динамически в app.js -->
+        <div id="category-buttons" class="category-buttons" role="tablist"></div>
+      </nav>
+    </div>
+
+    <!-- Рекламный баннер в шапке (широкий, горизонтальный). Замените ссылку на свою реферальную. -->
+    <a class="ad ad-header" href="https://alfabank.ru" target="_blank" rel="noopener noreferrer" aria-label="Альфа-Банк — перейти по реферальной ссылке">
+      <img src="/images/banner-header.png" alt="Реклама Альфа-Банк" />
+    </a>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <!-- Боковой вертикальный баннер (виден на desktop, скрыт на mobile через CSS) -->
+      <a class="ad ad-sidebar" href="https://alfabank.ru" target="_blank" rel="noopener noreferrer" aria-label="Альфа-Банк — перейти по реферальной ссылке">
+        <img src="/images/banner-side.png" alt="Реклама Альфа-Банк" />
+      </a>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <div class="controls">
+        <div class="sort-info" id="sort-info">Сортировка: по дате (сначала новые)</div>
+      </div>
+
+      <!-- Здесь появится сетка карточек новостей -->
+      <div id="news-grid" class="news-grid" aria-label="Лента новостей"></div>
+
+      <!-- Малый баннер после 4-й новости вставляется динамически app.js (ad-inline) -->
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Pop & Celeb. Новости шоу-бизнеса, кино, музыки, моды.</p>
+  </footer>
+
+  <!-- Модальное окно новости: открывается по клику на карточку -->
+  <div id="article-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр новости">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" type="button" aria-label="Закрыть" data-close-modal>×</button>
+      <div class="modal-content" id="modal-content">
+        <!-- Контент новости подставляется JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс для просмотра изображений (по клику на фото в новости) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="Просматриваемое изображение" />
+      <button class="lightbox-close" type="button" aria-label="Закрыть" data-close-lightbox>×</button>
+    </div>
+  </div>
+</body>
+</html>
